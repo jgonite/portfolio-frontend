@@ -1,0 +1,37 @@
+.asset-detail {
+  .header {
+    margin-bottom: 24px;
+
+    .back-link {
+      color: #4fc3f7;
+      text-decoration: none;
+      font-size: 0.9rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    h1 {
+      margin-top: 8px;
+    }
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #636e72;
+}
+
+.error-message {
+  text-align: center;
+  padding: 20px;
+  background: #fff5f5;
+  border-radius: 12px;
+  color: #ef5350;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}

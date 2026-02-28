@@ -1,0 +1,37 @@
+.positions-page {
+  h1 {
+    margin-bottom: 24px;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #636e72;
+}
+
+.error-message {
+  text-align: center;
+  padding: 20px;
+  background: #fff5f5;
+  border-radius: 12px;
+  color: #ef5350;
+}
+
+.ticker-link {
+  color: #4fc3f7;
+  text-decoration: none;
+  font-weight: 600;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+
+  h3 { color: #636e72; margin-bottom: 8px; }
+  p { color: #b2bec3; }
+}

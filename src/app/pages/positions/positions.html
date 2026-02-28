@@ -1,0 +1,66 @@
+<div class="positions-page">
+  <h1>Portfolio Positions</h1>
+
+  @if (loading()) {
+    <div class="loading">Loading positions...</div>
+  }
+
+  @if (error()) {
+    <div class="error-message">{{ error() }}</div>
+  }
+
+  @if (!loading() && !error()) {
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Positions</div>
+        <div class="stat-value">{{ positions().length }}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Market Value</div>
+        <div class="stat-value">{{ formatCurrency(getTotalMarketValue()) }}</div>
+      </div>
+    </div>
+
+    @if (positions().length > 0) {
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Quantity</th>
+              <th>Current Price</th>
+              <th>Market Value</th>
+              <th>Weight</th>
+              <th>Quota Value</th>
+              <th>Return %</th>
+              <th>Gross Return</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (pos of positions(); track pos.ticker) {
+              <tr>
+                <td>
+                  <a [routerLink]="['/asset', pos.ticker]" class="ticker-link">{{ pos.ticker }}</a>
+                </td>
+                <td>{{ pos.quantity?.toFixed(0) }}</td>
+                <td>{{ formatCurrency(pos.currentPrice) }}</td>
+                <td>{{ formatCurrency(pos.marketValue) }}</td>
+                <td>{{ getWeight(pos.marketValue) }}</td>
+                <td>{{ pos.quotaValue?.toFixed(4) }}</td>
+                <td [class]="getReturnClass(pos.returnPct)">{{ formatPercent(pos.returnPct) }}</td>
+                <td [class]="getReturnClass(pos.cumulativeGrossReturn)">{{ formatCurrency(pos.cumulativeGrossReturn) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <div class="card">
+        <div class="empty-state">
+          <h3>No positions found</h3>
+          <p>Import your movements to see your portfolio positions.</p>
+        </div>
+      </div>
+    }
+  }
+</div>
